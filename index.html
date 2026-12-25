@@ -691,109 +691,6 @@
     .channel-bar { width: 80px; }
   }
 
-  /* ===== LOGIN GATE ===== */
-  .login-gate {
-    position: fixed; inset: 0; z-index: 9999;
-    background: linear-gradient(135deg, #fbf6ec 0%, #ede0c2 100%);
-    display: flex; align-items: center; justify-content: center;
-    padding: 20px;
-  }
-  .login-card {
-    background: white;
-    padding: 44px 38px 36px;
-    border-radius: 8px;
-    box-shadow: 0 24px 64px rgba(180, 58, 31, 0.18), 0 4px 12px rgba(0,0,0,0.06);
-    max-width: 420px;
-    width: 100%;
-    text-align: center;
-    border-top: 4px solid var(--accent-paprika);
-  }
-  .login-brand {
-    font-family: 'Fraunces', serif;
-    font-size: 28px;
-    font-weight: 800;
-    color: var(--accent-cinnamon);
-    margin-bottom: 4px;
-    letter-spacing: 0.02em;
-  }
-  .login-brand .dot { color: var(--accent-paprika); }
-  .login-eyebrow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
-    color: var(--muted);
-    margin-bottom: 22px;
-  }
-  .login-card h2 {
-    font-family: 'Fraunces', serif;
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--accent-cinnamon);
-    margin-bottom: 8px;
-    line-height: 1.2;
-  }
-  .login-card p {
-    color: var(--ink-soft);
-    font-size: 13.5px;
-    margin-bottom: 24px;
-    line-height: 1.5;
-  }
-  #login-pin {
-    width: 100%;
-    padding: 14px 16px;
-    font-size: 16px;
-    font-family: 'JetBrains Mono', monospace;
-    border: 2px solid var(--line);
-    border-radius: 4px;
-    background: var(--cream);
-    color: var(--ink);
-    margin-bottom: 14px;
-    outline: none;
-    text-align: center;
-    letter-spacing: 0.06em;
-    box-sizing: border-box;
-    -webkit-appearance: none;
-  }
-  #login-pin:focus { border-color: var(--accent-paprika); }
-  #login-submit {
-    width: 100%;
-    padding: 14px;
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    background: var(--accent-paprika);
-    color: white;
-    border: 0;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background 0.2s;
-    font-family: 'Inter', sans-serif;
-  }
-  #login-submit:hover, #login-submit:focus { background: #8b2418; outline: none; }
-  #login-submit:active { background: #6e1c14; }
-  .login-error {
-    color: #b53a1f;
-    font-size: 12px;
-    margin-top: 14px;
-    font-weight: 600;
-    font-family: 'JetBrains Mono', monospace;
-  }
-  .login-error.hidden { display: none; }
-  .login-foot {
-    margin-top: 22px;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
-    font-size: 10.5px;
-    color: var(--muted);
-    font-family: 'JetBrains Mono', monospace;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-  body.login-active { overflow: hidden; }
-  body.login-active > *:not(#login-gate) { display: none !important; }
-
   /* ===== MOBILE RESPONSIVENESS — STRENGTHENED ===== */
   @media (max-width: 768px) {
     /* Hero */
@@ -867,12 +764,6 @@
     .innov-item { padding-left: 14px; }
     .innov-title { font-size: 15px; }
 
-    /* Login card on mobile */
-    .login-card { padding: 32px 24px 28px; }
-    .login-brand { font-size: 24px; }
-    .login-card h2 { font-size: 19px; }
-    .login-card p { font-size: 12.5px; }
-
     /* Strategic intel matrix legend wrap */
     .intel-matrix + p { font-size: 11px; }
   }
@@ -901,76 +792,7 @@
   }
 </style>
 </head>
-<body class="login-active">
-
-<!-- ===== LOGIN GATE ===== -->
-<div id="login-gate" class="login-gate">
-  <div class="login-card">
-    <div class="login-brand">REMPAH<span class="dot">.</span>MY</div>
-    <div class="login-eyebrow">Hexa Food · Restricted Access</div>
-    <h2>Confidential Report</h2>
-    <p>This is a restricted-access internal report on the Malaysian spices, herbs &amp; seasonings market. Please enter your access PIN to continue.</p>
-    <input type="password" id="login-pin" placeholder="Enter PIN" autocomplete="off" autocapitalize="off" spellcheck="false" />
-    <button id="login-submit" type="button">Access Report</button>
-    <div id="login-error" class="login-error hidden">Incorrect PIN. Please try again.</div>
-    <div class="login-foot">A Field Map · 2025 / 2026 Edition · Revised Nov 2026</div>
-  </div>
-</div>
-
-<script>
-  (function(){
-    var PIN = 'HEXAnumbawan';
-    var KEY = 'rempah-my-access-v1';
-    // Try to use sessionStorage to remember within session; gracefully fall back if blocked
-    var hasSession = false;
-    try {
-      sessionStorage.setItem('__test__','1');
-      sessionStorage.removeItem('__test__');
-      hasSession = true;
-    } catch (e) { hasSession = false; }
-
-    function unlock(remember) {
-      if (remember && hasSession) {
-        try { sessionStorage.setItem(KEY, 'granted'); } catch(e) {}
-      }
-      document.body.classList.remove('login-active');
-      var gate = document.getElementById('login-gate');
-      if (gate) gate.parentNode.removeChild(gate);
-    }
-
-    // If already authenticated this session, unlock immediately on load
-    if (hasSession) {
-      try {
-        if (sessionStorage.getItem(KEY) === 'granted') { unlock(false); return; }
-      } catch(e) {}
-    }
-
-    function tryLogin() {
-      var input = document.getElementById('login-pin');
-      var err = document.getElementById('login-error');
-      if (!input) return;
-      if (input.value === PIN) { unlock(true); }
-      else {
-        err.classList.remove('hidden');
-        input.value = '';
-        input.focus();
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', function(){
-      var btn = document.getElementById('login-submit');
-      var pin = document.getElementById('login-pin');
-      if (btn) btn.addEventListener('click', tryLogin);
-      if (pin) {
-        pin.addEventListener('keypress', function(e){
-          if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); tryLogin(); }
-        });
-        // Auto-focus shortly after load (mobile-friendly: avoid auto-keyboard popup pre-render on some devices)
-        setTimeout(function(){ try { pin.focus(); } catch(e) {} }, 100);
-      }
-    });
-  })();
-</script>
+<body>
 
 <!-- ===== STICKY NAV ===== -->
 <nav class="topnav">
